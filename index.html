@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Japan Menu Field Guide</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <header class="hero" aria-label="일본 식당 메뉴 가이드">
+      <img
+        class="hero__image"
+        src="assets/japanese-menu-hero.png"
+        alt="스시와 이자카야 안주가 놓인 일본 식당 테이블"
+      />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow">가족여행 식당 가이드</p>
+        <h1>Menu Field Guide</h1>
+        <p class="hero__note">메뉴판 앞에서 가족에게 한마디 더 해줄 수 있게.</p>
+        <div class="search-panel" role="search">
+          <label class="visually-hidden" for="searchInput">검색어</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              placeholder="예: 本日のおすすめ, 아이 메뉴, 와사비, 모리아와세"
+            />
+          </div>
+          <div class="hero-actions">
+            <button class="utility-button" id="beginnerToggle" type="button" aria-pressed="false">
+              <span aria-hidden="true">✓</span>
+              <span>가족 안심</span>
+            </button>
+            <button class="utility-button" id="savedOnlyToggle" type="button" aria-pressed="false">
+              <span aria-hidden="true">☆</span>
+              <span>저장</span>
+              <span class="count-pill" id="savedCount">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <nav class="category-bar" aria-label="메뉴 카테고리">
+        <button class="filter-button is-active" type="button" data-filter="all">전체</button>
+        <button class="filter-button" type="button" data-filter="sushi">스시야</button>
+        <button class="filter-button" type="button" data-filter="izakaya">이자카야</button>
+        <button class="filter-button" type="button" data-filter="drink">술</button>
+        <button class="filter-button" type="button" data-filter="phrase">표현</button>
+        <button class="filter-button" type="button" data-filter="term">메뉴 단어</button>
+        <button class="filter-button" type="button" data-filter="family">가족</button>
+      </nav>
+
+      <section class="sample-section" aria-labelledby="sampleMenuTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-heading__label">샘플 메뉴판</p>
+            <h2 id="sampleMenuTitle">일본어 메뉴판 읽기</h2>
+          </div>
+          <div class="sample-tabs" id="sampleTabs" aria-label="샘플 메뉴판 종류"></div>
+        </div>
+
+        <div class="sample-reader">
+          <div class="menu-board" id="menuBoard" aria-label="일본어 샘플 메뉴판"></div>
+          <article class="line-note" id="lineNote" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="results-panel" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="section-heading__label" id="activeCategoryLabel">전체</p>
+              <h2 id="resultTitle">메뉴와 표현</h2>
+            </div>
+            <p class="result-count" id="resultCount">0개</p>
+          </div>
+
+          <div class="cards-grid" id="cardsGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <p>검색 결과가 없습니다.</p>
+            <button class="text-button" type="button" id="resetSearch">전체 보기</button>
+          </div>
+        </section>
+
+        <aside class="guide-panel" aria-label="가족여행 가이드와 주문 표현">
+          <section class="guide-block">
+            <p class="guide-kicker">가족 앞에서</p>
+            <h2>가이드의 주문 흐름</h2>
+            <ol class="route-list">
+              <li>
+                <span>1</span>
+                <p>모리아와세나 오늘의 추천으로 기준을 잡는다.</p>
+              </li>
+              <li>
+                <span>2</span>
+                <p>아이, 부모님이 먹기 편한 메뉴를 먼저 확인한다.</p>
+              </li>
+              <li>
+                <span>3</span>
+                <p>낯선 단어 하나를 짚어주고 주문은 짧게 끝낸다.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="guide-block phrase-builder">
+            <p class="guide-kicker">가능한가요?</p>
+            <h2>요청 문장 만들기</h2>
+            <label class="visually-hidden" for="requestInput">요청할 메뉴나 조건</label>
+            <input id="requestInput" type="text" value="お子様メニュー" />
+            <div class="request-chips" id="requestChips" aria-label="요청 예시">
+              <button type="button" data-request="お子様メニュー">아이 메뉴</button>
+              <button type="button" data-request="わさび抜き">와사비 빼기</button>
+              <button type="button" data-request="生ものなし">날것 빼기</button>
+              <button type="button" data-request="ご飯少なめ">밥 적게</button>
+              <button type="button" data-request="持ち帰り">포장</button>
+            </div>
+            <div class="phrase-result">
+              <span id="phraseJapanese">お子様メニューはできますか？</span>
+              <small id="phraseKorean">아이 메뉴도 가능한가요?</small>
+            </div>
+            <button class="text-button phrase-result__copy" type="button" id="copyGeneratedPhrase">
+              문장 복사
+            </button>
+          </section>
+
+          <section class="guide-block">
+            <p class="guide-kicker">바로 쓰는 말</p>
+            <div class="phrase-stack">
+              <button class="phrase-copy" type="button" data-copy="おすすめは何ですか">
+                <span>おすすめは何ですか</span>
+                <small>추천은 무엇인가요?</small>
+              </button>
+              <button class="phrase-copy" type="button" data-copy="わさび抜きでお願いします">
+                <span>わさび抜きでお願いします</span>
+                <small>와사비 빼주세요.</small>
+              </button>
+              <button class="phrase-copy" type="button" data-copy="お会計お願いします">
+                <span>お会計お願いします</span>
+                <small>계산 부탁드립니다.</small>
+              </button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>가족여행 메뉴판 앞에서 쓰는 작은 웹앱</p>
+    </footer>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
